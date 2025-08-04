@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive API Testing - Kamran Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .api-tester {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+        }
+        
+        .header h1 {
+            color: #64ffda;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #bb86fc;
+            font-size: 1.2rem;
+        }
+        
+        .api-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .api-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .api-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(100, 255, 218, 0.2);
+        }
+        
+        .api-card h3 {
+            color: #64ffda;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .method-badge {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .method-get {
+            background: #2ed573;
+            color: white;
+        }
+        
+        .method-post {
+            background: #ffa502;
+            color: white;
+        }
+        
+        .method-put {
+            background: #3742fa;
+            color: white;
+        }
+        
+        .method-delete {
+            background: #ff4757;
+            color: white;
+        }
+        
+        .api-description {
+            color: #aaa;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .api-endpoint {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            border-left: 4px solid #64ffda;
+        }
+        
+        .test-btn {
+            background: linear-gradient(135deg, #64ffda, #bb86fc);
+            color: #0f0f23;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(100, 255, 218, 0.3);
+        }
+        
+        .test-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .response-container {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .response-header {
+            color: #64ffda;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .status-code {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        
+        .status-200 {
+            background: #2ed573;
+            color: white;
+        }
+        
+        .status-400, .status-404, .status-500 {
+            background: #ff4757;
+            color: white;
+        }
+        
+        .response-content {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            color: #e0e0e0;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        .input-group label {
+            display: block;
+            color: #bb86fc;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+        
+        .input-group input::placeholder, .input-group textarea::placeholder {
+            color: #888;
+        }
+        
+        .stats-overview {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .stat-number {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #64ffda;
+        }
+        
+        .stat-label {
+            color: #bb86fc;
+            font-size: 0.9rem;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(100, 255, 218, 0.3);
+            border-radius: 50%;
+            border-top: 2px solid #64ffda;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="api-tester">
+        <div class="header">
+            <h1>🚀 Comprehensive API Testing Center</h1>
+            <p>Test all available API endpoints for Kamran's Portfolio Backend</p>
+        </div>
+        
+        <div class="stats-overview">
+            <h3 style="color: #64ffda; margin-bottom: 15px;">📊 API Overview</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalApis">12</span>
+                    <span class="stat-label">Total APIs</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="successfulTests">0</span>
+                    <span class="stat-label">Successful Tests</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="failedTests">0</span>
+                    <span class="stat-label">Failed Tests</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="averageResponseTime">-</span>
+                    <span class="stat-label">Avg Response (ms)</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="api-grid">
+            <!-- Server Status API -->
+            <div class="api-card">
+                <h3>
+                    <span class="method-badge method-get">GET</span>
+                    Server Status
+                </h3>
+                <div class="api-description">Check server health and connection status</div>
+                <div class="api-endpoint">/api/status</div>
+                <button class="test-btn" onclick="testAPI('status', 'GET')">Test Server Status</button>
+                <div id="response-status" class="response-container" style="display: none;"></div>
+            </div>
+            
+            <!-- Portfolio API -->
+            <div class="api-card">
+                <h3>
+                    <span class="method-badge method-get">GET</span>
+                    Portfolio Projects
+                </h3>
+                <div class="api-description">Retrieve all portfolio projects and categories</div>
+                <div class="api-endpoint">/api/portfolio</div>
+                <button class="test-btn" onclick="testAPI('portfolio', 'GET')">Test Portfolio API</button>
+                <div id="response-portfolio" class="response-container" style="display: none;"></div>
+            </div>
+            
+            <!-- Services API -->
+            <div class="api-card">
+                <h3>
+                    <span class="method-badge method-get">GET</span>
+                    Services & Packages
+                </h3>
+                <div class="api-description">Get available services and pricing packages</div>
+                <div class="api-endpoint">/api/services</div>
+                <button class="test-btn" onclick="testAPI('services', 'GET')">Test Services API</button>
+                <div id="response-services" class="response-container" style="display: none;"></div>
+            </div>
+            
+            <!-- Testimonials API -->
+            <div class="api-card">
+                <h3>
+                    <span class="method-badge method-get">GET</span>
+                    Client Testimonials
+                </h3>
+                <div class="api-description">Retrieve client reviews and ratings</div>
+                <div class="api-endpoint">/api/testimonials</div>
+                <button class="test-btn" onclick="testAPI('testimonials', 'GET')">Test Testimonials API</button>
+                <div id="response-testimonials" class="response-container" style="display: none;"></div>
+            </div>
+            
+            <!-- Skills API -->
+            <div class="api-card">
+                <h3>
+                    <span class="method-badge method-get">GET</span>
+                    Skills & Certifications
+                </h3>
+                <div class="api-description">Get technical skills and certifications</div>
+                <div class="api-endpoint">/api/skills</div>
+                <button class="test-btn" onclick="testAPI('skills', 'GET')">Test Skills API</button>
+                <div id="response-skills" class="response-container" style="display: none;"></div>
+            </div>
+            
+            <!-- Analytics API -->
+            <div class="api-card">
+                <h3>
+                    <span class="method-badge method-get">GET</span>
+                    Website Analytics
+                </h3>
+                <div class="api-description">Retrieve website and business analytics</div>
+                <div class="api-endpoint">/api/analytics</div>
+                <button class="test-btn" onclick="testAPI('analytics', 'GET')">Test Analytics API</button>
+                <div id="response-analytics" class="response-container" style="display: none;"></div>
+            </div>
+            
+            <!-- Newsletter API -->
+            <div class="api-card">
+                <h3>
+                    <span class="method-badge method-post">POST</span>
+                    Newsletter Subscription
+                </h3>
+                <div class="api-description">Subscribe to newsletter with email</div>
+                <div class="api-endpoint">/api/newsletter</div>
+                <div class="input-group">
+                    <label>Email:</label>
+                    <input type="email" id="newsletter-email" placeholder="test@example.com">
+                </div>
+                <div class="input-group">
+                    <label>Name (optional):</label>
+                    <input type="text" id="newsletter-name" placeholder="John Doe">
+                </div>
+                <button class="test-btn" onclick="testNewsletterAPI()">Test Newsletter API</button>
+                <div id="response-newsletter" class="response-container" style="display: none;"></div>
+            </div>
+            
+            <!-- Search API -->
+            <div class="api-card">
+                <h3>
+                    <span class="method-badge method-get">GET</span>
+                    Content Search
+                </h3>
+                <div class="api-description">Search through website content</div>
+                <div class="api-endpoint">/api/search?q=query</div>
+                <div class="input-group">
+                    <label>Search Query:</label>
+                    <input type="text" id="search-query" placeholder="3D development">
+                </div>
+                <button class="test-btn" onclick="testSearchAPI()">Test Search API</button>
+                <div id="response-search" class="response-container" style="display: none;"></div>
+            </div>
+            
+            <!-- Health Check API -->
+            <div class="api-card">
+                <h3>
+                    <span class="method-badge method-get">GET</span>
+                    Health Check
+                </h3>
+                <div class="api-description">Comprehensive system health monitoring</div>
+                <div class="api-endpoint">/api/health</div>
+                <button class="test-btn" onclick="testAPI('health', 'GET')">Test Health Check</button>
+                <div id="response-health" class="response-container" style="display: none;"></div>
+            </div>
+            
+            <!-- Contacts API -->
+            <div class="api-card">
+                <h3>
+                    <span class="method-badge method-get">GET</span>
+                    Contact Submissions
+                </h3>
+                <div class="api-description">Retrieve all contact form submissions</div>
+                <div class="api-endpoint">/api/contacts</div>
+                <button class="test-btn" onclick="testAPI('contacts', 'GET')">Test Contacts API</button>
+                <div id="response-contacts" class="response-container" style="display: none;"></div>
+            </div>
+            
+            <!-- Statistics API -->
+            <div class="api-card">
+                <h3>
+                    <span class="method-badge method-get">GET</span>
+                    Contact Statistics
+                </h3>
+                <div class="api-description">Get detailed contact form statistics</div>
+                <div class="api-endpoint">/api/stats</div>
+                <button class="test-btn" onclick="testAPI('stats', 'GET')">Test Statistics API</button>
+                <div id="response-stats" class="response-container" style="display: none;"></div>
+            </div>
+            
+            <!-- API Documentation -->
+            <div class="api-card">
+                <h3>
+                    <span class="method-badge method-get">GET</span>
+                    API Documentation
+                </h3>
+                <div class="api-description">Complete API documentation and endpoints</div>
+                <div class="api-endpoint">/api/docs</div>
+                <button class="test-btn" onclick="testAPI('docs', 'GET')">Test Documentation API</button>
+                <div id="response-docs" class="response-container" style="display: none;"></div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+            <button class="test-btn" style="max-width: 300px;" onclick="testAllAPIs()">🚀 Test All APIs</button>
+        </div>
+    </div>
+
+    <script>
+        let successfulTests = 0;
+        let failedTests = 0;
+        let totalResponseTime = 0;
+        let testCount = 0;
+        
+        async function testAPI(endpoint, method = 'GET', data = null) {
+            const startTime = Date.now();
+            const responseContainer = document.getElementById(`response-${endpoint}`);
+            const button = document.querySelector(`button[onclick*="${endpoint}"]`);
+            
+            // Show loading state
+            button.innerHTML = '<span class="loading"></span> Testing...';
+            button.disabled = true;
+            responseContainer.style.display = 'block';
+            
+            try {
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                };
+                
+                if (data && method !== 'GET') {
+                    options.body = JSON.stringify(data);
+                }
+                
+                const response = await fetch(`/api/${endpoint}`, options);
+                const responseData = await response.json();
+                const responseTime = Date.now() - startTime;
+                
+                // Update stats
+                testCount++;
+                totalResponseTime += responseTime;
+                
+                if (response.ok) {
+                    successfulTests++;
+                } else {
+                    failedTests++;
+                }
+                
+                updateStats();
+                
+                // Display response
+                responseContainer.innerHTML = `
+                    <div class="response-header">
+                        Response 
+                        <span class="status-code status-${response.status}">${response.status}</span>
+                        <span style="margin-left: auto; color: #64ffda;">${responseTime}ms</span>
+                    </div>
+                    <div class="response-content">${JSON.stringify(responseData, null, 2)}</div>
+                `;
+                
+            } catch (error) {
+                failedTests++;
+                updateStats();
+                
+                responseContainer.innerHTML = `
+                    <div class="response-header">
+                        Error <span class="status-code status-500">ERROR</span>
+                    </div>
+                    <div class="response-content">Network Error: ${error.message}</div>
+                `;
+            } finally {
+                button.innerHTML = `Test ${endpoint.charAt(0).toUpperCase() + endpoint.slice(1)} API`;
+                button.disabled = false;
+            }
+        }
+        
+        async function testNewsletterAPI() {
+            const email = document.getElementById('newsletter-email').value;
+            const name = document.getElementById('newsletter-name').value;
+            
+            if (!email) {
+                alert('Please enter an email address');
+                return;
+            }
+            
+            const data = { email, name };
+            await testAPI('newsletter', 'POST', data);
+        }
+        
+        async function testSearchAPI() {
+            const query = document.getElementById('search-query').value;
+            
+            if (!query) {
+                alert('Please enter a search query');
+                return;
+            }
+            
+            const startTime = Date.now();
+            const responseContainer = document.getElementById('response-search');
+            const button = document.querySelector('button[onclick*="testSearchAPI"]');
+            
+            button.innerHTML = '<span class="loading"></span> Searching...';
+            button.disabled = true;
+            responseContainer.style.display = 'block';
+            
+            try {
+                const response = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+                const responseData = await response.json();
+                const responseTime = Date.now() - startTime;
+                
+                testCount++;
+                totalResponseTime += responseTime;
+                
+                if (response.ok) {
+                    successfulTests++;
+                } else {
+                    failedTests++;
+                }
+                
+                updateStats();
+                
+                responseContainer.innerHTML = `
+                    <div class="response-header">
+                        Response 
+                        <span class="status-code status-${response.status}">${response.status}</span>
+                        <span style="margin-left: auto; color: #64ffda;">${responseTime}ms</span>
+                    </div>
+                    <div class="response-content">${JSON.stringify(responseData, null, 2)}</div>
+                `;
+                
+            } catch (error) {
+                failedTests++;
+                updateStats();
+                
+                responseContainer.innerHTML = `
+                    <div class="response-header">
+                        Error <span class="status-code status-500">ERROR</span>
+                    </div>
+                    <div class="response-content">Network Error: ${error.message}</div>
+                `;
+            } finally {
+                button.innerHTML = 'Test Search API';
+                button.disabled = false;
+            }
+        }
+        
+        async function testAllAPIs() {
+            const endpoints = ['status', 'portfolio', 'services', 'testimonials', 'skills', 'analytics', 'health', 'contacts', 'stats', 'docs'];
+            
+            // Reset stats
+            successfulTests = 0;
+            failedTests = 0;
+            totalResponseTime = 0;
+            testCount = 0;
+            updateStats();
+            
+            for (const endpoint of endpoints) {
+                await testAPI(endpoint, 'GET');
+                await new Promise(resolve => setTimeout(resolve, 500)); // Small delay between tests
+            }
+            
+            // Test newsletter with sample data
+            document.getElementById('newsletter-email').value = 'test@example.com';
+            document.getElementById('newsletter-name').value = 'Test User';
+            await testNewsletterAPI();
+            
+            // Test search with sample query
+            document.getElementById('search-query').value = '3D development';
+            await testSearchAPI();
+        }
+        
+        function updateStats() {
+            document.getElementById('successfulTests').textContent = successfulTests;
+            document.getElementById('failedTests').textContent = failedTests;
+            
+            if (testCount > 0) {
+                const avgResponseTime = Math.round(totalResponseTime / testCount);
+                document.getElementById('averageResponseTime').textContent = avgResponseTime;
+            }
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('API Testing Center loaded successfully');
+        });
+    </script>
+</body>
+</html>

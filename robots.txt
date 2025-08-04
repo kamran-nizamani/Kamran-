@@ -1,0 +1,41 @@
+User-agent: *
+Allow: /
+
+# Important pages for indexing
+Allow: /index.html
+Allow: /#portfolio
+Allow: /#services
+Allow: /#about
+Allow: /#contact
+Allow: /api/docs
+
+# Disallow admin and testing pages
+Disallow: /admin.html
+Disallow: /test-backend.html
+Disallow: /backend-dashboard.html
+Disallow: /api-testing.html
+Disallow: /deployment-center.html
+Disallow: /chrome-mobile.html
+
+# Disallow API endpoints (except docs)
+Disallow: /api/contacts
+Disallow: /api/contact
+Disallow: /api/stats
+Disallow: /api/health
+
+# Allow important files
+Allow: /sitemap.xml
+Allow: /robots.txt
+Allow: /*.css
+Allow: /*.js
+Allow: /*.jpg
+Allow: /*.png
+Allow: /*.gif
+Allow: /*.ico
+Allow: /*.svg
+
+# Sitemap location
+Sitemap: https://kamran-portfolio.vercel.app/sitemap.xml
+
+# Crawl delay for politeness
+Crawl-delay: 1

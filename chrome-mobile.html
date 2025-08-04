@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrome Mobile Test - Kamran Portfolio</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #64ffda;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .chrome-logo {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .connection-btn {
+            background: linear-gradient(135deg, #64ffda, #bb86fc);
+            color: #0f0f23;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 280px;
+        }
+        
+        .connection-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(100, 255, 218, 0.3);
+        }
+        
+        .connection-btn:active {
+            transform: translateY(0);
+        }
+        
+        .info-box {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .info-box h4 {
+            color: #64ffda;
+            margin-bottom: 10px;
+        }
+        
+        .status {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        
+        .status.success {
+            background: rgba(76, 175, 80, 0.3);
+            border: 1px solid #4CAF50;
+        }
+        
+        .status.error {
+            background: rgba(244, 67, 54, 0.3);
+            border: 1px solid #f44336;
+        }
+        
+        .qr-placeholder {
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="chrome-logo">🌐</div>
+        <h1>Chrome Mobile Connection</h1>
+        <p>Connect your mobile Chrome browser to test the website</p>
+        
+        <div class="info-box">
+            <h4>🔗 Connection Methods:</h4>
+            <p><strong>Mobile URL:</strong><br>http://192.168.56.1:3000</p>
+            <p><strong>Desktop DevTools:</strong><br>F12 → Mobile View</p>
+        </div>
+        
+        <button class="connection-btn" onclick="openFullSite()">
+            🚀 Open Full Website
+        </button>
+        
+        <button class="connection-btn" onclick="testMobileFeatures()">
+            📱 Test Mobile Features
+        </button>
+        
+        <button class="connection-btn" onclick="copyMobileURL()">
+            📋 Copy Mobile URL
+        </button>
+        
+        <div class="qr-placeholder" id="qrCode">
+            QR Code<br>
+            (Scan with mobile)
+        </div>
+        
+        <div class="info-box">
+            <h4>📊 Connection Status:</h4>
+            <p id="connectionStatus">Checking connection...</p>
+            <p><strong>Server:</strong> <span id="serverStatus">Not checked</span></p>
+            <p><strong>Mobile Ready:</strong> <span id="mobileStatus">Testing...</span></p>
+        </div>
+        
+        <div id="statusMessage"></div>
+    </div>
+
+    <script>
+        // Check if server is running
+        function checkServerStatus() {
+            fetch('http://192.168.56.1:3000/api/status')
+                .then(response => {
+                    if (response.ok) {
+                        document.getElementById('serverStatus').textContent = '✅ Running';
+                        document.getElementById('connectionStatus').textContent = '✅ Connected';
+                        showStatus('Server is running! Ready for mobile connection.', 'success');
+                    } else {
+                        throw new Error('Server not responding');
+                    }
+                })
+                .catch(error => {
+                    document.getElementById('serverStatus').textContent = '❌ Not running';
+                    document.getElementById('connectionStatus').textContent = '❌ Failed';
+                    showStatus('Server not running. Please start with: node server.js', 'error');
+                });
+        }
+        
+        // Check mobile compatibility
+        function checkMobileCompatibility() {
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            const hasTouch = 'ontouchstart' in window;
+            
+            if (isMobile || hasTouch) {
+                document.getElementById('mobileStatus').textContent = '✅ Mobile Ready';
+            } else {
+                document.getElementById('mobileStatus').textContent = '🖥️ Desktop (Use DevTools)';
+            }
+        }
+        
+        function openFullSite() {
+            window.location.href = '/index.html';
+        }
+        
+        function testMobileFeatures() {
+            window.location.href = '/mobile-test.html';
+        }
+        
+        function copyMobileURL() {
+            const url = 'http://192.168.56.1:3000';
+            navigator.clipboard.writeText(url).then(() => {
+                showStatus('Mobile URL copied to clipboard!', 'success');
+            }).catch(() => {
+                showStatus('URL: ' + url + ' (Copy manually)', 'error');
+            });
+        }
+        
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.textContent = message;
+            statusDiv.className = 'status ' + type;
+            
+            setTimeout(() => {
+                statusDiv.textContent = '';
+                statusDiv.className = '';
+            }, 5000);
+        }
+        
+        // Generate simple QR code placeholder
+        function generateQRCode() {
+            const qrDiv = document.getElementById('qrCode');
+            qrDiv.innerHTML = `
+                <div style="font-size: 12px; line-height: 1.2;">
+                    📱 Scan QR<br>
+                    192.168.56.1:3000<br>
+                    <small>(Use QR scanner)</small>
+                </div>
+            `;
+        }
+        
+        // Initialize checks
+        document.addEventListener('DOMContentLoaded', function() {
+            checkServerStatus();
+            checkMobileCompatibility();
+            generateQRCode();
+            
+            // Recheck server status every 10 seconds
+            setInterval(checkServerStatus, 10000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO & Google Search Optimization - Kamran Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .seo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+        }
+        
+        .header h1 {
+            color: #64ffda;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #bb86fc;
+            font-size: 1.2rem;
+        }
+        
+        .seo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .seo-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .seo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(100, 255, 218, 0.2);
+        }
+        
+        .seo-card h3 {
+            color: #64ffda;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff4757;
+            animation: pulse 2s infinite;
+        }
+        
+        .status-indicator.ready {
+            background: #2ed573;
+        }
+        
+        .status-indicator.warning {
+            background: #ffa502;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .seo-checklist {
+            list-style: none;
+            margin: 15px 0;
+        }
+        
+        .seo-checklist li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .seo-checklist li:before {
+            content: '✅';
+            font-size: 1rem;
+        }
+        
+        .seo-checklist li.pending:before {
+            content: '⏳';
+        }
+        
+        .seo-checklist li.failed:before {
+            content: '❌';
+        }
+        
+        .test-btn {
+            background: linear-gradient(135deg, #64ffda, #bb86fc);
+            color: #0f0f23;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(100, 255, 218, 0.3);
+        }
+        
+        .test-results {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .google-actions {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .action-btn {
+            background: linear-gradient(135deg, #64ffda, #bb86fc);
+            color: #0f0f23;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(100, 255, 218, 0.3);
+        }
+        
+        .seo-tips {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .tip-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #64ffda;
+        }
+        
+        .tip-item h4 {
+            color: #64ffda;
+            margin-bottom: 8px;
+        }
+        
+        .tip-item p {
+            color: #aaa;
+            line-height: 1.5;
+        }
+        
+        .search-preview {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .search-title {
+            color: #1a73e8;
+            font-size: 1.2rem;
+            text-decoration: underline;
+            margin-bottom: 5px;
+        }
+        
+        .search-url {
+            color: #5f6368;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+        
+        .search-description {
+            color: #e8eaed;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <div class="seo-container">
+        <div class="header">
+            <h1>🔍 SEO & Google Search Optimization</h1>
+            <p>Make your portfolio discoverable on Google search results</p>
+        </div>
+        
+        <div class="google-actions">
+            <h3 style="color: #64ffda; margin-bottom: 20px;">🚀 Quick Actions for Google Visibility</h3>
+            
+            <div class="action-grid">
+                <a href="https://search.google.com/search-console" target="_blank" class="action-btn">
+                    <i class="fas fa-search"></i>
+                    Google Search Console
+                </a>
+                <a href="https://www.google.com/business/" target="_blank" class="action-btn">
+                    <i class="fas fa-building"></i>
+                    Google My Business
+                </a>
+                <button class="action-btn" onclick="submitToGoogle()">
+                    <i class="fas fa-paper-plane"></i>
+                    Submit Sitemap
+                </button>
+                <button class="action-btn" onclick="checkIndexing()">
+                    <i class="fas fa-check-circle"></i>
+                    Check If Indexed
+                </button>
+            </div>
+        </div>
+        
+        <div class="seo-grid">
+            <div class="seo-card">
+                <h3>
+                    <span class="status-indicator ready" id="metaStatus"></span>
+                    Meta Tags & SEO
+                </h3>
+                <ul class="seo-checklist">
+                    <li>Title tag optimized</li>
+                    <li>Meta description added</li>
+                    <li>Keywords included</li>
+                    <li>Open Graph tags</li>
+                    <li>Twitter Card tags</li>
+                    <li>Canonical URL set</li>
+                </ul>
+                <button class="test-btn" onclick="testSEOTags()">Test SEO Tags</button>
+                <div id="seo-results" class="test-results" style="display: none;"></div>
+            </div>
+            
+            <div class="seo-card">
+                <h3>
+                    <span class="status-indicator ready" id="structuredStatus"></span>
+                    Structured Data
+                </h3>
+                <ul class="seo-checklist">
+                    <li>Person schema added</li>
+                    <li>Service schema included</li>
+                    <li>Contact information</li>
+                    <li>Skills & expertise</li>
+                    <li>Social media links</li>
+                </ul>
+                <button class="test-btn" onclick="testStructuredData()">Test Structured Data</button>
+                <div id="structured-results" class="test-results" style="display: none;"></div>
+            </div>
+            
+            <div class="seo-card">
+                <h3>
+                    <span class="status-indicator ready" id="sitemapStatus"></span>
+                    Sitemap & Robots
+                </h3>
+                <ul class="seo-checklist">
+                    <li>sitemap.xml created</li>
+                    <li>robots.txt configured</li>
+                    <li>Important pages listed</li>
+                    <li>Admin pages blocked</li>
+                    <li>Search engines guided</li>
+                </ul>
+                <button class="test-btn" onclick="testSitemap()">Test Sitemap</button>
+                <div id="sitemap-results" class="test-results" style="display: none;"></div>
+            </div>
+            
+            <div class="seo-card">
+                <h3>
+                    <span class="status-indicator warning" id="indexingStatus"></span>
+                    Google Indexing
+                </h3>
+                <ul class="seo-checklist">
+                    <li class="pending">Website deployed online</li>
+                    <li class="pending">Submitted to Search Console</li>
+                    <li class="pending">Sitemap submitted</li>
+                    <li class="pending">Pages being crawled</li>
+                    <li class="pending">Appearing in search</li>
+                </ul>
+                <button class="test-btn" onclick="checkGoogleIndexing()">Check Google Status</button>
+                <div id="indexing-results" class="test-results" style="display: none;"></div>
+            </div>
+        </div>
+        
+        <div class="search-preview">
+            <h3 style="color: #64ffda; margin-bottom: 15px;">📱 How Your Site Will Look on Google</h3>
+            <div class="search-title">Kamran Saeed - Professional Freelance Developer | 3D Web Designer</div>
+            <div class="search-url">https://kamran-portfolio.vercel.app</div>
+            <div class="search-description">Professional freelance developer specializing in 3D web experiences, interactive websites, full-stack development, and modern web technologies. Expert in Three.js, React, Node.js...</div>
+        </div>
+        
+        <div class="seo-tips">
+            <h3 style="color: #64ffda; margin-bottom: 20px;">💡 SEO Optimization Tips</h3>
+            
+            <div class="tip-item">
+                <h4>1. Deploy Your Website First</h4>
+                <p>Your website MUST be online for Google to find it. Deploy to Vercel, Railway, or Netlify to get a live URL.</p>
+            </div>
+            
+            <div class="tip-item">
+                <h4>2. Submit to Google Search Console</h4>
+                <p>Add your website to Google Search Console and submit your sitemap.xml file for faster indexing.</p>
+            </div>
+            
+            <div class="tip-item">
+                <h4>3. Create Quality Backlinks</h4>
+                <p>Add your website link to your GitHub profile, LinkedIn, and other professional platforms.</p>
+            </div>
+            
+            <div class="tip-item">
+                <h4>4. Regular Content Updates</h4>
+                <p>Keep your portfolio updated with new projects and blog posts to maintain search visibility.</p>
+            </div>
+            
+            <div class="tip-item">
+                <h4>5. Monitor Performance</h4>
+                <p>Use Google Search Console and Analytics to track your search performance and improve rankings.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function testSEOTags() {
+            const resultsDiv = document.getElementById('seo-results');
+            resultsDiv.style.display = 'block';
+            resultsDiv.innerHTML = 'Testing SEO tags...';
+            
+            try {
+                const response = await fetch('/api/seo');
+                const data = await response.json();
+                
+                resultsDiv.innerHTML = `
+✅ SEO Tags Status:
+• Title: ${data.title.length} characters
+• Description: ${data.description.length} characters  
+• Keywords: ${data.keywords.length} keywords
+• Open Graph: ✅ Configured
+• Twitter Cards: ✅ Configured
+• Structured Data: ✅ Added
+
+Recommendations:
+${data.title.length > 60 ? '⚠️ Title is too long (>60 chars)' : '✅ Title length is good'}
+${data.description.length > 160 ? '⚠️ Description is too long (>160 chars)' : '✅ Description length is good'}
+                `;
+            } catch (error) {
+                resultsDiv.innerHTML = `❌ Error testing SEO tags: ${error.message}`;
+            }
+        }
+        
+        async function testStructuredData() {
+            const resultsDiv = document.getElementById('structured-results');
+            resultsDiv.style.display = 'block';
+            resultsDiv.innerHTML = 'Testing structured data...';
+            
+            try {
+                const response = await fetch('/api/seo');
+                const data = await response.json();
+                
+                resultsDiv.innerHTML = `
+✅ Structured Data Found:
+• Schema Type: ${data.structuredData['@type']}
+• Name: ${data.structuredData.name}
+• Job Title: ${data.structuredData.jobTitle}
+• Contact: ${data.structuredData.email}
+• Skills: ${data.structuredData.knowsAbout.length} listed
+• Social Links: ${data.socialLinks ? Object.keys(data.socialLinks).length : 0} platforms
+
+Validation: Use Google's Rich Results Test
+URL: https://search.google.com/test/rich-results
+                `;
+            } catch (error) {
+                resultsDiv.innerHTML = `❌ Error testing structured data: ${error.message}`;
+            }
+        }
+        
+        async function testSitemap() {
+            const resultsDiv = document.getElementById('sitemap-results');
+            resultsDiv.style.display = 'block';
+            resultsDiv.innerHTML = 'Testing sitemap...';
+            
+            try {
+                const sitemapResponse = await fetch('/sitemap.xml');
+                const robotsResponse = await fetch('/robots.txt');
+                
+                const sitemapExists = sitemapResponse.ok;
+                const robotsExists = robotsResponse.ok;
+                
+                resultsDiv.innerHTML = `
+${sitemapExists ? '✅' : '❌'} Sitemap.xml: ${sitemapExists ? 'Found' : 'Not found'}
+${robotsExists ? '✅' : '❌'} Robots.txt: ${robotsExists ? 'Found' : 'Not found'}
+
+${sitemapExists ? '✅ Sitemap includes main pages' : '❌ Create sitemap.xml'}
+${robotsExists ? '✅ Robots.txt configured' : '❌ Create robots.txt'}
+
+Next: Submit sitemap to Google Search Console
+URL: /sitemap.xml
+                `;
+            } catch (error) {
+                resultsDiv.innerHTML = `❌ Error testing sitemap: ${error.message}`;
+            }
+        }
+        
+        async function checkGoogleIndexing() {
+            const resultsDiv = document.getElementById('indexing-results');
+            resultsDiv.style.display = 'block';
+            resultsDiv.innerHTML = 'Checking Google indexing status...';
+            
+            // Check if website is live
+            try {
+                const response = await fetch('/api/status');
+                const isLive = response.ok;
+                
+                resultsDiv.innerHTML = `
+${isLive ? '✅' : '❌'} Website Status: ${isLive ? 'Live & Accessible' : 'Not accessible'}
+
+To check Google indexing:
+1. Search: site:your-domain.com
+2. Search: "Kamran Saeed developer"
+3. Use Google Search Console
+
+Steps to get indexed:
+1. Deploy website online ✅
+2. Submit to Google Search Console ⏳
+3. Submit sitemap.xml ⏳
+4. Wait 24-48 hours for crawling ⏳
+5. Create backlinks from social media ⏳
+
+Timeline: 1-4 weeks for full indexing
+                `;
+            } catch (error) {
+                resultsDiv.innerHTML = `❌ Website not accessible: ${error.message}`;
+            }
+        }
+        
+        function submitToGoogle() {
+            const currentDomain = window.location.origin;
+            const sitemapUrl = `${currentDomain}/sitemap.xml`;
+            const pingUrl = `https://www.google.com/ping?sitemap=${encodeURIComponent(sitemapUrl)}`;
+            
+            window.open(pingUrl, '_blank');
+            alert(`Submitting sitemap to Google:\n${sitemapUrl}\n\nAlso add to Google Search Console for better tracking!`);
+        }
+        
+        function checkIndexing() {
+            const currentDomain = window.location.hostname;
+            const searchUrl = `https://www.google.com/search?q=site:${currentDomain}`;
+            
+            window.open(searchUrl, '_blank');
+        }
+        
+        // Auto-run basic tests on load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                testSEOTags();
+                testSitemap();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

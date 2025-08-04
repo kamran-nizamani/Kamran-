@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mobile Test - Kamran Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #64ffda;
+            margin-bottom: 20px;
+        }
+        
+        .test-button {
+            background: linear-gradient(135deg, #64ffda, #bb86fc);
+            color: #0f0f23;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .test-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .contact-links {
+            margin-top: 30px;
+        }
+        
+        .contact-link {
+            display: block;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .contact-link:hover {
+            background: rgba(100, 255, 218, 0.2);
+        }
+        
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 Mobile Test Page</h1>
+        <p>This page tests if your website works on mobile</p>
+        
+        <button class="test-button" onclick="openFullSite()">
+            Open Full Website
+        </button>
+        
+        <div class="contact-links">
+            <h3>Quick Contact Test:</h3>
+            <a href="mailto:kamrannizamani77@gmail.com?subject=Mobile%20Test&body=Hi%20Kamran,%20testing%20from%20mobile!" class="contact-link">
+                📧 Email Test
+            </a>
+            <a href="tel:+923158229679" class="contact-link">
+                📞 Phone Test
+            </a>
+            <a href="https://wa.me/923158229679?text=Hi%20Kamran,%20testing%20from%20mobile!" class="contact-link">
+                💬 WhatsApp Test
+            </a>
+        </div>
+        
+        <div class="status" id="status">
+            <h4>Device Info:</h4>
+            <p id="deviceInfo">Loading...</p>
+        </div>
+    </div>
+
+    <script>
+        function openFullSite() {
+            window.location.href = 'index.html';
+        }
+        
+        // Display device information
+        document.getElementById('deviceInfo').innerHTML = `
+            Screen: ${window.innerWidth}x${window.innerHeight}<br>
+            User Agent: ${navigator.userAgent.includes('Mobile') ? 'Mobile' : 'Desktop'}<br>
+            Touch Support: ${('ontouchstart' in window) ? 'Yes' : 'No'}<br>
+            Platform: ${navigator.platform}
+        `;
+        
+        // Test touch events
+        if ('ontouchstart' in window) {
+            document.body.addEventListener('touchstart', function() {
+                document.getElementById('status').style.background = 'rgba(100, 255, 218, 0.3)';
+                document.getElementById('status').innerHTML += '<br>✅ Touch working!';
+            }, { once: true });
+        }
+    </script>
+</body>
+</html>

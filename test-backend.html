@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Test - Kamran Portfolio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #64ffda;
+            text-align: center;
+        }
+        
+        h2 {
+            color: #bb86fc;
+            border-bottom: 2px solid #64ffda;
+            padding-bottom: 10px;
+        }
+        
+        .test-form {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #64ffda;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #64ffda;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #64ffda, #bb86fc);
+            color: #0f0f23;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px 5px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        .success {
+            background: rgba(76, 175, 80, 0.3);
+            border: 1px solid #4CAF50;
+        }
+        
+        .error {
+            background: rgba(244, 67, 54, 0.3);
+            border: 1px solid #f44336;
+        }
+        
+        .contacts-list {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #64ffda;
+        }
+        
+        pre {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Backend Data Storage Test</h1>
+        <p>Test if contact form data is being stored properly</p>
+        
+        <h2>📝 Test Contact Form</h2>
+        <div class="test-form">
+            <form id="testForm">
+                <div class="form-group">
+                    <label>Full Name:</label>
+                    <input type="text" id="fullName" value="John Doe" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="clientEmail" value="john@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Project Type:</label>
+                    <input type="text" id="projectType" value="3D Website" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Project Description:</label>
+                    <textarea id="projectDescription" required>I need a 3D interactive website for my business</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Budget:</label>
+                    <select id="budget" required>
+                        <option value="1000-5000">$1,000 - $5,000</option>
+                        <option value="5000-10000">$5,000 - $10,000</option>
+                        <option value="10000-25000">$10,000 - $25,000</option>
+                        <option value="25000+">$25,000+</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Timeline:</label>
+                    <select id="timeline" required>
+                        <option value="1-2weeks">1-2 weeks</option>
+                        <option value="1month">1 month</option>
+                        <option value="2-3months">2-3 months</option>
+                        <option value="3months+">3+ months</option>
+                    </select>
+                </div>
+                
+                <button type="submit">📤 Submit Test Form</button>
+            </form>
+        </div>
+        
+        <h2>📊 Backend Status</h2>
+        <div id="statusArea"></div>
+        
+        <button onclick="testServerConnection()">🔗 Test Server Connection</button>
+        <button onclick="loadContacts()">📋 Load All Contacts</button>
+        <button onclick="clearAllContacts()">🗑️ Clear All Contacts</button>
+        
+        <div class="contacts-list" id="contactsList">
+            <h3>💾 Stored Contacts:</h3>
+            <div id="contactsData">Click "Load All Contacts" to see stored data</div>
+        </div>
+    </div>
+
+    <script>
+        // Test server connection
+        async function testServerConnection() {
+            const statusArea = document.getElementById('statusArea');
+            
+            try {
+                const response = await fetch('/api/status');
+                const data = await response.json();
+                
+                statusArea.innerHTML = `
+                    <div class="status success">
+                        ✅ Server Connection: OK<br>
+                        Status: ${data.status}<br>
+                        Time: ${data.timestamp}
+                    </div>
+                `;
+            } catch (error) {
+                statusArea.innerHTML = `
+                    <div class="status error">
+                        ❌ Server Connection: FAILED<br>
+                        Error: ${error.message}
+                    </div>
+                `;
+            }
+        }
+        
+        // Submit test form
+        document.getElementById('testForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                clientEmail: document.getElementById('clientEmail').value,
+                projectType: document.getElementById('projectType').value,
+                projectDescription: document.getElementById('projectDescription').value,
+                budget: document.getElementById('budget').value,
+                timeline: document.getElementById('timeline').value
+            };
+            
+            const statusArea = document.getElementById('statusArea');
+            
+            try {
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    statusArea.innerHTML = `
+                        <div class="status success">
+                            ✅ Form Submitted Successfully!<br>
+                            Contact ID: ${result.id}<br>
+                            Message: ${result.message}
+                        </div>
+                    `;
+                    loadContacts(); // Reload contacts
+                } else {
+                    throw new Error(result.error || 'Unknown error');
+                }
+                
+            } catch (error) {
+                statusArea.innerHTML = `
+                    <div class="status error">
+                        ❌ Form Submission Failed<br>
+                        Error: ${error.message}
+                    </div>
+                `;
+            }
+        });
+        
+        // Load all contacts
+        async function loadContacts() {
+            const contactsData = document.getElementById('contactsData');
+            
+            try {
+                const response = await fetch('/api/contacts');
+                const contacts = await response.json();
+                
+                if (contacts.length === 0) {
+                    contactsData.innerHTML = '<p>No contacts found. Submit a test form first.</p>';
+                } else {
+                    contactsData.innerHTML = `
+                        <p><strong>Total Contacts: ${contacts.length}</strong></p>
+                        ${contacts.map(contact => `
+                            <div class="contact-item">
+                                <strong>${contact.fullName}</strong> (${contact.clientEmail})<br>
+                                Project: ${contact.projectType}<br>
+                                Budget: ${contact.budget} | Timeline: ${contact.timeline}<br>
+                                Submitted: ${new Date(contact.submittedAt).toLocaleString()}<br>
+                                Status: ${contact.status}
+                                <details>
+                                    <summary>Description</summary>
+                                    <p>${contact.projectDescription}</p>
+                                </details>
+                            </div>
+                        `).join('')}
+                    `;
+                }
+                
+            } catch (error) {
+                contactsData.innerHTML = `<div class="status error">Failed to load contacts: ${error.message}</div>`;
+            }
+        }
+        
+        // Clear all contacts (for testing)
+        async function clearAllContacts() {
+            if (confirm('Are you sure you want to clear all contacts? This cannot be undone.')) {
+                try {
+                    // Write empty array to contacts
+                    const response = await fetch('/api/contacts', {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify([])
+                    });
+                    
+                    document.getElementById('statusArea').innerHTML = `
+                        <div class="status success">
+                            ✅ All contacts cleared successfully
+                        </div>
+                    `;
+                    loadContacts();
+                    
+                } catch (error) {
+                    document.getElementById('statusArea').innerHTML = `
+                        <div class="status error">
+                            ❌ Failed to clear contacts: ${error.message}
+                        </div>
+                    `;
+                }
+            }
+        }
+        
+        // Auto-test connection on load
+        document.addEventListener('DOMContentLoaded', function() {
+            testServerConnection();
+            loadContacts();
+        });
+    </script>
+</body>
+</html>

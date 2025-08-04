@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0f0f23">
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>Kamran Saeed - Professional Freelance Developer | 3D Web Designer | Full-Stack Developer</title>
+    <meta name="title" content="Kamran Saeed - Professional Freelance Developer | 3D Web Designer | Full-Stack Developer">
+    <meta name="description" content="Professional freelance developer specializing in 3D web experiences, interactive websites, full-stack development, and modern web technologies. Expert in Three.js, React, Node.js, and mobile app development.">
+    <meta name="keywords" content="freelance developer, 3D web developer, Three.js expert, full-stack developer, React developer, Node.js developer, web designer, mobile app developer, interactive websites, 3D websites, freelancer Pakistan, web development services, kamran saeed, kamran nizamani">
+    <meta name="author" content="Kamran Saeed">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="revisit-after" content="7 days">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kamran-portfolio.vercel.app/">
+    <meta property="og:title" content="Kamran Saeed - Professional Freelance Developer | 3D Web Designer">
+    <meta property="og:description" content="Professional freelance developer specializing in 3D web experiences, interactive websites, and modern web technologies. Available for freelance projects worldwide.">
+    <meta property="og:image" content="https://kamran-portfolio.vercel.app/images/kamran-portfolio-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Kamran Saeed Portfolio">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://kamran-portfolio.vercel.app/">
+    <meta property="twitter:title" content="Kamran Saeed - Professional Freelance Developer | 3D Web Designer">
+    <meta property="twitter:description" content="Professional freelance developer specializing in 3D web experiences, interactive websites, and modern web technologies.">
+    <meta property="twitter:image" content="https://kamran-portfolio.vercel.app/images/kamran-portfolio-preview.jpg">
+    <meta property="twitter:creator" content="@kamrannizamani">
+    
+    <!-- Additional Meta Tags -->
+    <meta name="rating" content="General">
+    <meta name="distribution" content="Global">
+    <meta name="coverage" content="Worldwide">
+    <meta name="target" content="all">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="MobileOptimized" content="320">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://kamran-portfolio.vercel.app/">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Structured Data for Rich Snippets -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Kamran Saeed",
+      "alternateName": "Kamran Nizamani",
+      "jobTitle": "Freelance Full-Stack Developer",
+      "description": "Professional freelance developer specializing in 3D web experiences, interactive websites, and modern web technologies",
+      "url": "https://kamran-portfolio.vercel.app",
+      "image": "https://kamran-portfolio.vercel.app/images/kamran-profile.jpg",
+      "email": "kamransaeed5628@gmail.com",
+      "telephone": "+923159800090",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "Pakistan"
+      },
+      "sameAs": [
+        "https://github.com/kamran-nizamani",
+        "https://linkedin.com/in/kamran-saeed",
+        "https://wa.me/923159800090"
+      ],
+      "knowsAbout": [
+        "JavaScript",
+        "React.js",
+        "Node.js",
+        "Three.js",
+        "Web Development",
+        "3D Web Design",
+        "Mobile App Development",
+        "Full-Stack Development"
+      ],
+      "offers": {
+        "@type": "Service",
+        "serviceType": "Web Development Services",
+        "description": "Custom web development, 3D websites, mobile apps, and full-stack solutions"
+      }
+    }
+    </script>
+</head>
+<body>
+    <!-- Background 3D Scene -->
+    <div class="scene-container">
+        <canvas id="threejs-canvas"></canvas>
+        <div class="floating-elements">
+            <div class="floating-cube cube-1"></div>
+            <div class="floating-cube cube-2"></div>
+            <div class="floating-cube cube-3"></div>
+            <div class="floating-sphere sphere-1"></div>
+            <div class="floating-sphere sphere-2"></div>
+        </div>
+    </div>
+
+    <!-- Freelancer Hero Section -->
+    <div class="hero-overlay" id="heroOverlay">
+        <nav class="main-nav">
+            <div class="nav-brand">
+                <i class="fas fa-cube"></i>
+                <span>KAMRAN</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" onclick="scrollToSection('home')">Home</a>
+                <a href="#about" onclick="scrollToSection('about')">About</a>
+                <a href="#services" onclick="scrollToSection('services')">Services</a>
+                <a href="#portfolio" onclick="scrollToSection('portfolio')">Portfolio</a>
+                <a href="#contact" onclick="scrollToSection('contact')">Contact</a>
+            </div>
+            <button class="nav-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+
+        <div class="hero-container" id="home">
+            <!-- Shimmer Effect -->
+            <div class="shimmer-effect"></div>
+            
+            <!-- Hero Content -->
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    <span>Top Rated Freelancer</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    Creative <span class="gradient-text">Developer</span><br>
+                    & 3D Designer
+                </h1>
+                
+                <p class="hero-subtitle">
+                    I craft stunning 3D web experiences, interactive websites, and cutting-edge digital solutions 
+                    that bring your vision to life with modern technology and creative excellence.
+                </p>
+
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">150+</span>
+                        <span class="stat-label">Projects Completed</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">Client Satisfaction</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">5★</span>
+                        <span class="stat-label">Average Rating</span>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <button class="cta-btn primary" onclick="scrollToSection('contact')">
+                        <i class="fas fa-rocket"></i>
+                        <span>Start Your Project</span>
+                    </button>
+                    <button class="cta-btn secondary" onclick="scrollToSection('portfolio')">
+                        <i class="fas fa-eye"></i>
+                        <span>View Portfolio</span>
+                    </button>
+                </div>
+
+                <div class="social-links">
+                    <a href="#" class="social-link" title="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://github.com/kamran-nizamani" class="social-link" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://wa.me/923158229679?text=Hi%20Kamran,%20I'm%20interested%20in%20your%20services" class="social-link" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="mailto:kamrannizamani77@gmail.com?subject=Project%20Inquiry&body=Hi%20Kamran,%0A%0AI'm%20interested%20in%20your%20services.%20Please%20contact%20me%20to%20discuss%20my%20project.%0A%0AThanks!" class="social-link" title="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="scroll-indicator">
+                <div class="scroll-arrow">
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <span>Scroll to explore</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content (3D Showcase) -->
+    <!-- Advanced Features Panel -->
+    <div class="features-panel" id="featuresPanel">
+        <button class="features-toggle" onclick="toggleFeaturesPanel()">
+            <i class="fas fa-cog"></i>
+        </button>
+        <div class="features-content">
+            <h3>Advanced Features</h3>
+            
+            <!-- Theme Switcher -->
+            <div class="feature-group">
+                <label>Theme:</label>
+                <select id="themeSelector" onchange="changeTheme(this.value)">
+                    <option value="default">Cyber Blue</option>
+                    <option value="sunset">Sunset Orange</option>
+                    <option value="forest">Forest Green</option>
+                    <option value="royal">Royal Purple</option>
+                    <option value="neon">Neon Pink</option>
+                </select>
+            </div>
+            
+            <!-- Voice Commands -->
+            <div class="feature-group">
+                <button class="feature-btn" onclick="toggleVoiceCommands()" id="voiceBtn">
+                    <i class="fas fa-microphone"></i>
+                    Voice Commands
+                </button>
+            </div>
+            
+            <!-- Biometric Login -->
+            <div class="feature-group">
+                <button class="feature-btn" onclick="enableBiometric()">
+                    <i class="fas fa-fingerprint"></i>
+                    Biometric Login
+                </button>
+            </div>
+            
+            <!-- Particle Effects -->
+            <div class="feature-group">
+                <button class="feature-btn" onclick="toggleParticles()" id="particleBtn">
+                    <i class="fas fa-sparkles"></i>
+                    Particle Effects
+                </button>
+            </div>
+            
+            <!-- Sound Effects -->
+            <div class="feature-group">
+                <button class="feature-btn" onclick="toggleSound()" id="soundBtn">
+                    <i class="fas fa-volume-up"></i>
+                    Sound Effects
+                </button>
+            </div>
+            
+            <!-- Screen Recording -->
+            <div class="feature-group">
+                <button class="feature-btn" onclick="toggleRecording()" id="recordBtn">
+                    <i class="fas fa-video"></i>
+                    Record Session
+                </button>
+            </div>
+            
+            <!-- AI Assistant -->
+            <div class="feature-group">
+                <button class="feature-btn" onclick="toggleAIAssistant()">
+                    <i class="fas fa-robot"></i>
+                    AI Assistant
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chat Assistant -->
+    <div class="ai-assistant" id="aiAssistant">
+        <div class="ai-header">
+            <i class="fas fa-robot"></i>
+            <span>AI Assistant</span>
+            <button onclick="toggleAIAssistant()" class="ai-close">×</button>
+        </div>
+        <div class="ai-messages" id="aiMessages">
+            <div class="ai-message">
+                <i class="fas fa-robot"></i>
+                <p>Hello! I'm your AI assistant. Try saying "show login", "change theme", or "start recording"!</p>
+            </div>
+        </div>
+        <div class="ai-input">
+            <input type="text" id="aiInput" placeholder="Ask me anything..." onkeypress="handleAIInput(event)">
+            <button onclick="sendAIMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Biometric Scanner Overlay -->
+    <div class="biometric-overlay" id="biometricOverlay">
+        <div class="biometric-scanner">
+            <div class="scanner-circle">
+                <div class="fingerprint-icon">
+                    <i class="fas fa-fingerprint"></i>
+                </div>
+                <div class="scan-line"></div>
+            </div>
+            <p class="scanner-text">Place your finger on the scanner</p>
+            <div class="scanner-progress">
+                <div class="progress-bar" id="scanProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voice Command Indicator -->
+    <div class="voice-indicator" id="voiceIndicator">
+        <div class="voice-circle">
+            <i class="fas fa-microphone"></i>
+        </div>
+        <p>Listening... Try "login", "theme", or "help"</p>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <header class="header">
+            <div class="logo">
+                <h1>3D Showcase</h1>
+                <span class="version">v2.0 Enhanced</span>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-link">Home</a>
+                <a href="#" class="nav-link">Gallery</a>
+                <a href="#" class="nav-link">About</a>
+                <a href="#" class="nav-link">Contact</a>
+                <button class="nav-link premium-btn">
+                    <i class="fas fa-crown"></i>
+                    Premium
+                </button>
+            </nav>
+        </header>
+
+        <main class="showcase">
+            <div class="showcase-content">
+                <h1 class="showcase-title">Interactive 3D Experience</h1>
+                <p class="showcase-description">
+                    Explore our immersive 3D world with stunning visuals and smooth animations.
+                    Navigate through space and discover amazing interactive elements.
+                </p>
+                <div class="showcase-controls">
+                    <button class="control-btn" onclick="showLogin()">
+                        <i class="fas fa-user"></i>
+                        Show Login
+                    </button>
+                    <button class="control-btn" onclick="toggleAnimation()">
+                        <i class="fas fa-play"></i>
+                        Toggle Animation
+                    </button>
+                    <button class="control-btn" onclick="resetView()">
+                        <i class="fas fa-refresh"></i>
+                        Reset View
+                    </button>
+                    <button class="control-btn premium" onclick="enablePremiumMode()">
+                        <i class="fas fa-star"></i>
+                        Premium Mode
+                    </button>
+                    <button class="control-btn" onclick="shareExperience()">
+                        <i class="fas fa-share"></i>
+                        Share
+                    </button>
+                </div>
+
+                <!-- Stats Display -->
+                <div class="stats-display">
+                    <div class="stat-item">
+                        <i class="fas fa-eye"></i>
+                        <span>FPS: <span id="fpsCounter">60</span></span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-cube"></i>
+                        <span>Objects: <span id="objectCount">8</span></span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Time: <span id="sessionTime">00:00</span></span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- About Section -->
+    <section class="content-section" id="about">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>About Me</h2>
+                <p>Passionate developer crafting digital experiences</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Hi, I'm Kamran</h3>
+                    <p>
+                        I'm a creative developer with 5+ years of experience specializing in 3D web development, 
+                        interactive design, and modern web technologies. Based in Khairpur Mirs, Pakistan, I transform 
+                        ideas into immersive digital experiences that engage users and drive results.
+                    </p>
+                    <p>
+                        My journey in web development began with a passion for creating visually stunning and 
+                        functionally robust applications. I specialize in cutting-edge technologies like Three.js, 
+                        WebGL, React, and Node.js to build interactive 3D experiences, responsive web applications, 
+                        and performance-optimized solutions.
+                    </p>
+                    <p>
+                        I have successfully delivered 150+ projects for clients worldwide, ranging from e-commerce 
+                        platforms with 3D product viewers to gaming dashboards and data visualization tools. 
+                        My expertise spans across full-stack development, UI/UX design, and 3D web technologies.
+                    </p>
+                    <div class="experience-highlights">
+                        <h4>Professional Highlights</h4>
+                        <ul>
+                            <li>🚀 5+ years of professional web development experience</li>
+                            <li>🎯 150+ successful projects completed with 98% client satisfaction</li>
+                            <li>🌐 Specialized in 3D web experiences using Three.js and WebGL</li>
+                            <li>💻 Full-stack developer proficient in React, Next.js, and Node.js</li>
+                            <li>🎨 Expert in modern UI/UX design with glassmorphism and interactive elements</li>
+                            <li>📱 Mobile-first responsive design specialist</li>
+                            <li>⚡ Performance optimization expert for fast, scalable applications</li>
+                            <li>🌍 Serving clients globally from Khairpur Mirs, Pakistan</li>
+                        </ul>
+                    </div>
+                    <div class="skills-grid">
+                        <div class="skill">
+                            <i class="fab fa-js-square"></i>
+                            <span>JavaScript/Three.js</span>
+                        </div>
+                        <div class="skill">
+                            <i class="fab fa-react"></i>
+                            <span>React/Next.js</span>
+                        </div>
+                        <div class="skill">
+                            <i class="fas fa-cube"></i>
+                            <span>3D Development</span>
+                        </div>
+                        <div class="skill">
+                            <i class="fab fa-node-js"></i>
+                            <span>Node.js</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="profile-card">
+                        <div class="profile-photo">
+                            <img src="pic.jpg" alt="Kamran - Creative Developer" id="profileImage">
+                            <div class="photo-overlay">
+                                <i class="fas fa-camera"></i>
+                                <span>Professional Developer</span>
+                            </div>
+                        </div>
+                        <h4>Kamran</h4>
+                        <p>Creative Developer & 3D Designer</p>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <strong>5+</strong>
+                                <span>Years Experience</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>150+</strong>
+                                <span>Projects</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="content-section" id="services">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Services</h2>
+                <p>What I can do for you</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h3>3D Web Development</h3>
+                    <p>Interactive 3D websites using Three.js, WebGL, and modern frameworks</p>
+                    <div class="service-price">Starting at $1,500</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Web Applications</h3>
+                    <p>Responsive web apps with React, Next.js, and cutting-edge technologies</p>
+                    <div class="service-price">Starting at $2,000</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>UI/UX Design</h3>
+                    <p>Modern, user-friendly interfaces with glassmorphism and interactive elements</p>
+                    <div class="service-price">Starting at $800</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Performance Optimization</h3>
+                    <p>Speed up your website with advanced optimization techniques</p>
+                    <div class="service-price">Starting at $500</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="content-section" id="portfolio">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Portfolio</h2>
+                <p>Recent projects and achievements</p>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>3D E-commerce Platform</h3>
+                        <p>Interactive 3D product viewer with AR capabilities</p>
+                        <div class="portfolio-tech">
+                            <span>Three.js</span>
+                            <span>React</span>
+                            <span>WebXR</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Gaming Dashboard</h3>
+                        <p>Real-time gaming statistics with 3D visualizations</p>
+                        <div class="portfolio-tech">
+                            <span>WebGL</span>
+                            <span>Node.js</span>
+                            <span>Socket.io</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Data Visualization Tool</h3>
+                        <p>Interactive charts and 3D data representations</p>
+                        <div class="portfolio-tech">
+                            <span>D3.js</span>
+                            <span>Three.js</span>
+                            <span>Python</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="content-section" id="contact">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>Let's bring your project to life</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Ready to start your project?</h3>
+                    <p>I'm available for freelance work and exciting projects. Let's discuss how I can help bring your vision to life.</p>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <span>Email</span>
+                                <p><a href="mailto:kamrannizamani77@gmail.com?subject=Project%20Inquiry&body=Hi%20Kamran,%0A%0AI'm%20interested%20in%20your%20services.%20Please%20contact%20me%20to%20discuss%20my%20project.%0A%0AThanks!">kamrannizamani77@gmail.com</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <span>Phone</span>
+                                <p><a href="tel:+923158229679">+923158229679</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <i class="fab fa-whatsapp"></i>
+                            <div>
+                                <span>WhatsApp</span>
+                                <p><a href="https://wa.me/923158229679?text=Hi%20Kamran,%20I'm%20interested%20in%20your%20services" target="_blank">+923158229679</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <span>Location</span>
+                                <p><a href="https://maps.google.com/?q=Khairpur+Mirs,+Pakistan" target="_blank">Khairpur Mirs, Pakistan</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <input type="text" id="fullName" required>
+                            <label for="fullName" class="floating-label">Full Name</label>
+                            <div class="input-underline"></div>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="clientEmail" required>
+                            <label for="clientEmail" class="floating-label">Email</label>
+                            <div class="input-underline"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <input type="text" id="projectType" required>
+                        <label for="projectType" class="floating-label">Project Type</label>
+                        <div class="input-underline"></div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <textarea id="projectDescription" required rows="4"></textarea>
+                        <label for="projectDescription" class="floating-label">Project Description</label>
+                        <div class="input-underline"></div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="input-group">
+                            <select id="budget" required>
+                                <option value="">Select Budget Range</option>
+                                <option value="1000-5000">$1,000 - $5,000</option>
+                                <option value="5000-10000">$5,000 - $10,000</option>
+                                <option value="10000-25000">$10,000 - $25,000</option>
+                                <option value="25000+">$25,000+</option>
+                            </select>
+                            <div class="input-underline"></div>
+                        </div>
+                        <div class="input-group">
+                            <select id="timeline" required>
+                                <option value="">Select Timeline</option>
+                                <option value="1-2weeks">1-2 weeks</option>
+                                <option value="1month">1 month</option>
+                                <option value="2-3months">2-3 months</option>
+                                <option value="3months+">3+ months</option>
+                            </select>
+                            <div class="input-underline"></div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="contact-btn">
+                        <i class="fas fa-rocket"></i>
+                        <span>Choose Send Option</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <i class="fas fa-cube"></i>
+                <span>KAMRAN</span>
+                <p>Creative Developer & 3D Designer</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <a href="#services">3D Development</a>
+                    <a href="#services">Web Applications</a>
+                    <a href="#services">UI/UX Design</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Portfolio</h4>
+                    <a href="#portfolio">Recent Work</a>
+                    <a href="#portfolio">Case Studies</a>
+                    <a href="#portfolio">Testimonials</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <a href="#">LinkedIn</a>
+                    <a href="https://github.com/kamran-nizamani">GitHub</a>
+                    <a href="#">Dribbble</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Kamran. All rights reserved.</p>
+            <div class="footer-social">
+                <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/kamran-nizamani" class="social-link"><i class="fab fa-github"></i></a>
+                <a href="https://wa.me/923158229679?text=Hi%20Kamran,%20I'm%20interested%20in%20your%20services" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                <a href="mailto:kamrannizamani77@gmail.com?subject=Project%20Inquiry&body=Hi%20Kamran,%0A%0AI'm%20interested%20in%20your%20services.%20Please%20contact%20me%20to%20discuss%20my%20project.%0A%0AThanks!" class="social-link"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        <div class="success-content">
+            <i class="fas fa-check-circle"></i>
+            <h3>Message Sent!</h3>
+            <p>Thank you for reaching out. I'll get back to you soon!</p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="freelancer-script.js"></script>
+</body>
+</html>
